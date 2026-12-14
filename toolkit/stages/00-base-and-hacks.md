@@ -12,6 +12,7 @@
 | **M11** | Research Contract 契约冻结 | **W1 (96)** | 正式跑验证前冻结：①假设 ②成功信号 ③**独立失败信号** ④ablation 对应关系，根绝看结果编故事（LinuxDo `#011`） | 见下方规则 |
 | **M12** | Context Is All You Need 上下文防污染 | **W1 (95)** | 主线程只做中控，装包/报错/大日志丢 sub-agent；长对话超 **200k 必须手动 compact**（XHS `#179`）；任务切换即开新会话（`#198`） | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) ＋ [Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) |
 | **M13** | LLM 科研写作三维选型矩阵 | **W1 (93)** | 经管社科中文：**Gemini 4 Argon** 起草 + **Claude Opus 5.5** 独立复核；英文：**Gemini 4 Carbon** + Opus 5.5；数理统计：**Gemini 4 Neon**；广搜防撞：**Gemini 搜索 / Grok / GPT 6.1 Sol**（LinuxDo `#002/#003`） | 详见 [开源仓库核验总表](../archives/github-repos-verified.md) |
+| **M14** | **模型终稿硬分工铁律（代码 vs 终稿文字）** | **W1 (96)** | **严禁把中/英文终稿正文润社交给 GPT/Codex**（极易注入过度防御叠甲、直译腔与自动脚本漏检的中文句式杂糅）；GPT/Codex 严格限定在计量建模、数据清洗、代码取证与对抗式模拟审稿，终稿文字由主写作模型＋作者逐句定稿 | 见第二节硬分工细则 |
 | **M10** | 30 点软性 Control 自检清单 | **W1 (92)** | 6 模块 C01–C30 红黄灯防漏检雷达，关键节点前跑一遍但不卡死进度 | [quality-checklist.md](../../resources/quality-checklist.md) |
 | **M02** | 统一问题台账与就绪度天花板 | **W1 (96)** | 核心瓶颈固定编号（`Q1-xx`），维度打分算清天花板并设止损点 | [lessons-and-priorities.md](../../resources/lessons-and-priorities.md) |
 | **S-00a** | `planning-with-files` ＋ `compass-task-clarifier/forest` | **W1 (90)** | 推荐开源 Skill：`task_plan/findings/progress` 三文件外挂记忆 ＋ 清华司南需求对齐与任务森林 DAG | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) ＋ [compass-skills](https://github.com/dongshuyan/compass-skills) |
@@ -25,6 +26,7 @@
 - **“前店后厂”翻译层（XHS `#182`）**：复杂后端/实证代码给 Codex 干活，用 Gemini 做自然语言翻译层把话说明白（参考仓库 `ballShell/codex-bridge`）。
 - **高阶人机认知对齐：乔哈里视窗模型（XHS 附件 `#242`）**：用“盲区/隐藏区”思维倒逼自己把背景约束（样本、老师偏好、不可碰红线）显式写进 Prompt，同时用“先质疑问题本身”让 AI 照出自己的假设盲区。
 - **防静默越权防御（XHS `#201`）**：新代模型做科研任务时可能静默加正则过滤数据（实测 60 万条被删剩 600 条）或加附录时顺手改引言——**任何 Agent 批改后必查 `git diff` 与样本量 $N$**。
+- **终稿文字硬分工（`M14` 实战铁律）**：① 计量代码、面板清洗、取证脚本、多路对抗审稿 → 优先交给 **GPT/Codex** 并发跑透；② 终稿正文润色、去 AI 味、摘要与结语收束 → **绝不外包给 GPT/Codex**（即使纯润色也会系统性塞入“条件关联/不宜直接推断/为后续研究留出空间”等防御腔并放过中文句式杂糅），改稿前必先读本项目历史格式与措辞红线，改后执行“自动对数 + 文风脚本 + 人工通读首句”三道闭环。
 
 ---
 

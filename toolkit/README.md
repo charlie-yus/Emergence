@@ -27,14 +27,14 @@
 
 | 阶段 | 对应流程步骤 | 模块化工具卡（按需单卡加载） | 本阶段核心 W1 武器速览 |
 |---|---|---|---|
-| **00 底座** | 全程治理与红线 | [00-base-and-hacks.md](stages/00-base-and-hacks.md) | 目标定档、Research Contract、Context 防污染、模型三维矩阵、30 点软 Control、卡神 4 Prompt、**邪修三层分级（含 6 条 MVP 沙盒技巧）** |
-| **01 选题** | 第 0–1 步 · 选题 | [01-topic-and-benchmark.md](stages/01-topic-and-benchmark.md) | `nature-social-science`、**ClaimNov 查新（AI 误杀 96%→1.5%）**、Prior-Work Collision 撞题 6 切口、MVP 最小验证 |
-| **02 文献** | 第 2 步 · 文献 | [02-literature-and-reading.md](stages/02-literature-and-reading.md) | `nature-ref-verifier/reader`、`EmpiricalWiki` 10 实体图谱、`PaperForge` 主动精读、争议地图综述、喂 MD 切片、三栏吵架法 |
+| **00 底座** | 全程治理与红线 | [00-base-and-hacks.md](stages/00-base-and-hacks.md) | 目标定档、Research Contract、Context 防污染、**模型终稿硬分工（代码 vs 文字）**、30 点软 Control、**邪修三层分级（含 6 条 MVP 沙盒）** |
+| **01 选题** | 第 0–1 步 · 选题 | [01-topic-and-benchmark.md](stages/01-topic-and-benchmark.md) | `nature-social-science`、**ClaimNov 查新（AI 误杀 96%→1.5%）**、Prior-Work Collision 6 切口、**五路红队选题＋第 1 周数据预检** |
+| **02 文献** | 第 2 步 · 文献 | [02-literature-and-reading.md](stages/02-literature-and-reading.md) | `nature-ref-verifier/reader`、**未核全文 PDF 禁入正引 ＋ 本地 FTS5 索引**、`EmpiricalWiki` 10 实体图谱、`PaperForge` 精读、争议地图 |
 | **03 设计** | 第 3–4 步 · 设计 | [03-theory-and-design.md](stages/03-theory-and-design.md) | **每条假设 1 页+ 六模块厚推导蓝图**、`#035` 七环推演、框架图 6 硬规、`Econ-Variation` 中国冲击库、`credible-claims`、替代解释矩阵 |
-| **04 数据** | 第 5–7 步 · 数据 | [04-data-and-llm-measure.md](stages/04-data-and-llm-measure.md) | 打破年报词频 6 类新数据、“说买做”与 AI 漂洗公式、**LLM 7 步 SOP ＋ 4 大计量纠偏（DSL/SIMEX/IV-GMM/DML + 100-Prompt 边界）** |
-| **05 分析** | 第 8–9 步 · 分析 | [05-empirical-and-causal.md](stages/05-empirical-and-causal.md) | `econometrics-skill`、`Auto-Empirical-Research-Skills`、`StatsPAI`、交错/连续 DID 全套、`HonestDiD`、内生性三件套/Lewbel/Oster、Stata/R 速查 |
-| **06 写作** | 第 10–11 步 · 写作 | [06-writing-and-deai.md](stages/06-writing-and-deai.md) | `Humanizer-zh`、发布会原则反防御＋遮住测试、`academic-humanizer`、`asd-ste100`、段长分布破壁、6 类 AI 晦涩句法清理 |
-| **07 修改** | 第 12–15 步 · 修改 | [07-review-and-audit.md](stages/07-review-and-audit.md) | `check_numbers.py`、`integrity-auditor`、`Anti-Autoresearch`、Sant'Anna 审稿裁决、10 篇盲排前 40%、三轮停手、附录反制 AI 审稿 |
+| **04 数据** | 第 5–7 步 · 数据 | [04-data-and-llm-measure.md](stages/04-data-and-llm-measure.md) | 打破年报词频 6 类新数据、“说买做”与 AI 漂洗、**LLM 7 步 SOP ＋ 4 大纠偏**、**语料防假零门禁 ＋ 分层 IPW/α 盲审脚本** |
+| **05 分析** | 第 8–9 步 · 分析 | [05-empirical-and-causal.md](stages/05-empirical-and-causal.md) | `econometrics-skill`、`StatsPAI`、交错/连续 DID + `HonestDiD`、**TOST 等价检验**、**日历年滞后＋事件研究截面相关修正模板** |
+| **06 写作** | 第 10–11 步 · 写作 | [06-writing-and-deai.md](stages/06-writing-and-deai.md) | `Humanizer-zh`、**去防御三处门禁 ＋ 摘要/结语标尺 ＋ 反句式杂糅**、**`prose_lint.py` 双语文风脚本**、段长分布破壁 |
+| **07 修改** | 第 12–15 步 · 修改 | [07-review-and-audit.md](stages/07-review-and-audit.md) | **`check_numbers_ci.py` + `table_gen.py` + PAP 模板**、`integrity-auditor`、`Anti-Autoresearch`、Sant'Anna 审稿裁决、三轮停手 |
 | **08 定稿** | 第 16–17 步 · 定稿 | [08-layout-and-defense.md](stages/08-layout-and-defense.md) | LaTeX/Word 版面规则、Mac→Win 字体规范、锁句锁数工作流、`esttab`/`coefplot` 美化、组会与答辩 5 大高频拷问接招表 |
 
 ---

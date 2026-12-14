@@ -11,6 +11,7 @@
 | **S02** | `nature-ref-verifier` | **W1 (94)** | 多源逐条核对作者、年份、题名、期刊、页码与 DOI（已收录于 `Emergence-assets`） | [nature-skills](https://github.com/Yuan1z0825/nature-skills)（已收于 `Emergence-assets`） |
 | **S03** | `nature-reader` ＋ `nature-paper-xray` | **W1 (92)** | 核对某观点是否真被原文支持；X 光拆解顶刊证据边界 | [nature-skills](https://github.com/Yuan1z0825/nature-skills)（已收于 `Emergence-assets`） |
 | **L04** | 论断—原句—页码证据卡模板 | **W1 (91)** | 假设支撑论点逐条绑定原文页码与 ≤50 字原句，杜绝“题录匹配代替原句核验” | 自建 CSV：论断｜页码｜≤50字原句｜核验状态 |
+| **M16** | **未核验全文 PDF 绝不入正引 ＋ 本地 FTS5 知识库** | **W1 (96)** | 凡仅看过检索 API 摘要、未在本机核验完整正文 PDF 的文献**严禁进入正文和参考文献**；本地 PDF 按 SHA-256 去重抽字建 SQLite FTS5 双语索引，毫秒级反查原句与页码 | 见第二节第 1 点 |
 | **X10** | 喂 LaTeX/MD 按需读章节 | **W1 (91)** | 整篇 30 页 PDF 塞上下文会稀释注意力触发略读；优先喂 `pdftotext`/MinerU Markdown 按章节读 | 本地 `pdftotext` / Markdown 转换 |
 | **S-02a** | `empiricalwiki-ingest`（XHS `#011`） | **W1 (90)** | 推荐开源 Skill：将每篇实证论文拆为 **10 类一等实体**（变量/数据/模型/机制/假设/识别/稳健性/异质性/表格/论文），同类变量口径自动汇总 | [Lambenthan/empiricalwiki](https://github.com/Lambenthan/empiricalwiki) |
 
@@ -23,7 +24,7 @@
   - `paper-reading-zh`（`FeijiangHan/PaperForge` ★862）：中文主动式顶刊精读，重建作者推理链与方法拆解。
   - `literature-review-map`（`yandisyn/literature-research-assistant`，含 6 大模块）：PDF 首页摘录、Zotero 大库低成本初筛、带页码证据 CSV 导出、WoS 共被引 Louvain 聚类与突现检测、450 DPI 矢量出图（注：WoS 需手动导出含引文记录，`#086`）。
 - **检索、下载与核验**：`literature-downloader`（`Emergence-assets` 已收录）、`academic-search` + `zotero-cli`（按需选配）、[QAbot-zh/citation-checker](https://github.com/QAbot-zh/citation-checker)（Crossref/OpenAlex 免 API 核验）、**DeepScholar** Edge 插件（知网/Nature/SCI 页自动亮 CSSCI/FMS T1/UTD24/FT50/中科院预警徽章，XHS `#012`）。
-- **防爆上下文存库（`X09`）**：批量抓取 50+ 篇题录优先落本地 SQLite 再 SQL 取行（LinuxDo `#017/#018`）。
+- **防爆上下文存库（`X09`）与“零未验引用”底线（`M16`）**：批量抓取 50+ 篇题录优先落本地 SQLite 再 SQL 取行（LinuxDo `#017/#018`）；更进一步，将本地已下载 PDF 批量按 SHA-256 去重、逐页抽取文本建 **SQLite FTS5 双语全文索引**并同步导出 `.ris`/`.bib` 供 Zotero 导入，实现毫秒级“原句＋页码”反查。**硬红线：哪怕来自专业学术 API/预印本雷达的 2025–2026 新论文摘要，只要没核验过完整正文 PDF，绝不写进正式参考文献**（仅可留在选题雷达笔记）。
 
 ### 2. 文献综述根治流水账：画“争议地图”＋ 三种顶刊聚类范式（XHS `#219/#092/#100/#032`）
 - **铁律**：60 篇顶刊最佳论文中 **100% 先具体肯定前人贡献、98% 随后精准指缺口及成因、仅 7% 喊口号**（`#092`）。

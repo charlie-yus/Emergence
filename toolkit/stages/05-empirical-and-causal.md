@@ -15,6 +15,8 @@
 | **S-05d** | `pedro-data-analysis` | **W1 (91)** | 推荐开源 Skill：CSDID 作者 Pedro Sant'Anna 亲写实证数据分析工程规范 | [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow) |
 | **T05** | R 因果生态（`fixest`/`did`/`DRDID`/`HonestDiD`/`CVXR`） | **W1 (92)** | R 计量核心包生态（含 `lavaan`/`semTools`） | R 安装：`fixest`/`did`/`DRDID`/`HonestDiD`/`CVXR` |
 | **C06** | 独立复现脚本与“Python 探路＋Stata 复跑”双轨法 | **W1 (90)** | 先复现主表逐位一致再做扩展；**严禁让 AI 裸手写 numpy 假回归或口头报数**（XHS `#014/#071/#073`） | 独立脚本先复现主表逐位一致再做扩展 |
+| **E-05a** | **TOST 双单侧等价检验（破除“不显著＝无效应”）** | **W1 (93)** | 凡要声称“无效应 / 未兑现 / 无差异”，必须锁边界 $[L,U]$ 跑 TOST（90% CI 须完整落入区间内），否则不得宣称等价于零 | [equivalence_tost.R](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/econ_templates/equivalence_tost.R) |
+| **E-05b** | **事件研究与面板清洗 4 大取证防坑规范** | **W1 (92)** | 严防非平衡面板 `shift` 滞后错位、事件窗口污染/右删失、A 股题材聚集截面相关误判（Kolari–Pynnönen + Corrado 检验） | [panel_and_event_study.R](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/econ_templates/panel_and_event_study.R) |
 
 > **IDE + Stata MCP 扩展（W2）**：`hanlulong/stata-mcp`（★532，VS Code/Cursor/Antigravity 插件，SSE `localhost:4000/mcp`，XHS `#069`）与 `SepineTam/mcp-for-stata`（★285，安全优先版）；**防坑**：必核 `.do`/`.log`，且在 Prompt 中**严禁使用 `capture` / `if _rc == 0` 静默吞错**（`#072`）。
 
@@ -51,6 +53,12 @@
 - **机制纠偏（`#029`）**：弃用温忠麟三步法；江艇（2022）核心是聚焦 $X \to M$ 因果识别且要求 $M \to Y$ 有高度显明理论共识；两阶段 $\hat{M} \to Y$ 严格要求单一排他机制不可多渠道乱套；**最稳组合＝直接微观机制代理 $X \to M$ ＋ 机制预测的初始特征交互项 $X \times Z$**（后者诚实定性为条件渠道证据）。
 - **反向调节（补位/雪中送炭）**：负向交互常代表资源弱/分工低/生态缺口组获益更大（如《财经研究》2025 `#065`、*SMJ* 2025 `#078`）。
 - **异质性硬规**：分组回归**禁止只看“一组显著一组不显著”下结论**，必须报 **`suest` / 全交互 Chow / 费舍尔组合检验**（高维 FE 用费舍尔）；分组变量须为处理前特征。
+
+### 6. 空结果等价检验与 4 大实证取证防坑（`E-05a / E-05b`，实战高频踩雷）
+1. **不显著 ≠ 无效应（TOST 等价检验）**：想论证“政策/投入没有效果”或“承诺未兑现”，**绝不能只因 $p>0.10$ 就下零效应结论**；须事前锁最小有意义边界 $[L, U]$ 跑 TOST（见 `Emergence-assets/tools/econ_templates/equivalence_tost.R`），仅当 90% CI 完整落入 $[L, U]$ 才可宣称等价于零，否则必须撤回“无效应”表述。
+2. **非平衡面板滞后项严禁直接 `shift(1)`**：企业存在跳年/停牌时，按行 `shift(1)` 会把 2–3 年前的旧值当成 $t-1$；必须按 `(id, year - k)` 做**日历年精确关联**（`strict_lag_join`）并核查 `gap_warnings`。
+3. **公告/监管事件研究防窗口污染与右删失**：检验公告后触发的新增监管问询或兑现率时，必须剥离 **`t=0` 当日事件、历史问询回复函与滞后处罚**，并标注**右删失样本**（距数据截止日不足完整观察窗的事件绝不能记为“未兑现”）。
+4. **A 股题材/政策聚集事件研究必调截面相关**：同题材公告高度扎堆，普通 $t$ 检验会严重高估显著性；CAR 须用 **FF3 / CH-4 市场模型 + Kolari–Pynnönen（2010）截面相关修正 $t$ 检验 + Corrado 非参秩检验**（见 `panel_and_event_study.R`），并单列澄清公告的 `[-10,-2]` 事前抢跑作对照。
 
 ---
 

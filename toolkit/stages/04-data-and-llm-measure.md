@@ -13,6 +13,8 @@
 | **M09** | 付费数据四步样表核验 | **W1 (88)** | 付款前核四关：字段非空、稳定映射代码与年份、覆盖率 ≥80%、价格可控 | [data-sources.md](../../resources/data-sources.md) |
 | **D-04a** | **“说 / 买 / 做”与 AI 漂洗度操作化矩阵** | **W1 (94)** | 打破年报词频构念混淆（方颖等《金融研究》2026 实锤：披露 AI 企业 **64% 只说不做**且对 TFP 无效，XHS `#060/#151`） | 见第二节 |
 | **D-04b** | **顶刊 7 步 LLM 文本测度 SOP + 四大计量纠偏** | **W1 (95)** | 解决“90% 准确率直接回归仍有 40% 偏差”（Egami 2023 / SMJ 2026 / ARE 2026 / IJOC 2026，XHS `#075/#109/#129/#133`） | 见第三节 |
+| **D-04c** | **文本挖掘“防假零”语料完整性门禁** | **W1 (94)** | 严格隔离“有合格原文未命中（真零）”与“缺文档/扫描空文本（必须设 NA 绝不填 0）”，并核验子章节命中 ≤ 全文命中 | [corpus_integrity.py](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/corpus_integrity.py) |
+| **D-04d** | **稀有事件分层 IPW 盲审 ＋ Krippendorff's α 校验** | **W2 (89)** | 稀有文本事件（正例 2%–5%）按命中/边界/零命中分层无放回抽样（拦单样本层并记 IPW 权重），报 α/κ/Wilson 95% 区间与患病率偏误 | [sampling.py](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/sampling.py) ＋ [reliability.py](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/reliability.py) |
 | **S13** | `alterlab-ssci-measurement-gate` ＋ `sem-psychometrics` | **W2 (82)** | 问卷/量表测量不变性、信效度、缺失数据与 SEM 检验（R / 心理测量生态） | R `lavaan` / `semTools`（问卷信效度与测量不变性） |
 
 ---
@@ -51,6 +53,7 @@
    - **IJOC 2026 四大去偏估计量（`#133`）**：`SIMEX / MC-SIMEX`、去偏 MLE、`IV-GMM`（机器预测当 IV 结合标注样本 OLS）、`Two-step DML / GMM-DML`；
    - **SMJ 2026 多 Prompt 系数边界（`#109`）**：自动生成多策略变体 Prompt 批量跑下游回归，汇报系数分布带（均值±1 SD），证明不依赖单条 Prompt。
    - **底线铁律（`#105`）**：**LLM 只解决 Measurement，绝不替代 Identification！**
+   - **语料“防假零”与稀有类盲审双门禁（`D-04c / D-04d`）**：① 入模前必跑 `corpus_integrity.py`，确保缺失 PDF 或字数 `<500` 的扫描件全部设为 `NA`（绝不填 `0`），且子章节命中数 ≤ 全文命中数；② 正例占比极低时，用 `sampling.py` 按“正例/近邻负例/零命中”三池抽盲审题包（答案键与题包物理分离，禁止单样本孤立层），再用 `reliability.py` 汇报 Krippendorff's α、精确率/召回率 Wilson 95% CI 与患病率偏误。
 
 ---
 

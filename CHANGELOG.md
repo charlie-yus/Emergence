@@ -2,6 +2,13 @@
 
 <!-- 最新的在最上面。版本号格式：年-月-日.序号。AI 和进度网页靠第一个“## ”标题判断版本，不要改这个格式。 -->
 
+## 2026-12-14.1
+- 依据近期实证取证、科研工程化与论文终稿润色实战复盘，向 `toolkit/` 增量合入 **10 项高杠杆新条目**（`catalog.jsonl` 99→109 项，零冗余零路径泄露）：
+  - **协作底座与写作终审（00/06 卡 + `lessons-and-priorities.md` 坑 9）**：确立 **“模型终稿硬分工铁律”**（GPT/Codex 严格限定在计量建模、数据清洗、代码取证与对抗审稿，**严禁外包中英文终稿正文润色**以防过度防御叠甲与中文句式杂糅）；新增去防御“三处定位门禁”、中文摘要 300–500 字 / 结语 3 段×3 句标尺，以及人工通读防句式杂糅终检。
+  - **选题、文献与文本测度（01/02/04 卡）**：新增**五路独立红队选题压测＋第 1 周真实数据预检**（先核控制组纯净度与伪对照赛马）；明确**“未核验全文 PDF 绝不入正引”**红线与本地双语 SQLite FTS5 毫秒检索底座；新增文本挖掘**“防假零”语料完整性门禁**与稀有事件分层 IPW 盲审 / Krippendorff's α 校验。
+  - **实证取证与论文 CI（05/07 卡 + `quality-checklist.md`）**：补入 **TOST 双单侧等价检验**（破除“$p>0.10$ 即无效应”误区）、非平衡面板日历年精确滞后、公告事件窗口污染/右删失核查、A 股题材聚集 **Kolari–Pynnönen + Corrado** 事件研究规范，以及交稿前自动化 CI 四连检；同步刷新 `github-repos-verified.md` 2026-12-14 上游复核状态（标注 `SNL-UCSB/paper-writing-skill` 已 404 下线）。
+- 同步扩充素材仓库 `Emergence-assets/tools/`（全量脱敏、零私有路径依赖、克隆即用）：新增配置化论文 CI `check_numbers_ci.py`、CSV 直出 `AMJ/JFE/中文国标` 三线表 `table_gen.py`、双语学术文风自检 `prose_lint.py`、文本防假零 `corpus_integrity.py`、分层盲审抽样 `sampling.py`、信度审计 `reliability.py`、预分析计划模板 `TEMPLATE_pre_analysis_plan.md`，以及 4 套独立 R 现代计量模板（`equivalence_tost.R`、`sensitivity_oster.R`、`causal_did_suite.R`、`panel_and_event_study.R`）。
+
 ## 2026-11-26.1
 - 新增按本流程 8 阶段＋00 协作底座拆分的**模块化科研工具库 `toolkit/`**（已脱敏去除全部本机路径与第三方版权原文，克隆即用）：包含总控导航 `toolkit/README.md`、9 张渐进折叠工具卡 `toolkit/stages/00`–`08`（涵盖 ClaimNov 查新、每条假设 1 页+ 六模块推演、打破年报词频 6 类新数据与 LLM 测量误差纠偏、交错/连续 DID 与 HonestDiD/内生性三件套、发布会原则反防御与遮住测试、去 AI 味与段长破壁、审稿盲排停手与答辩接招）、2 份方法精要速查卡 `toolkit/knowledge/`、60+ 经 GitHub API 实测核验的开源仓库总表 `toolkit/archives/github-repos-verified.md`，以及防冗余脚手架（单真相源 `registry/catalog.jsonl` + 零依赖校验/路由 CLI `scripts/toolkit_cli.py` + `INTAKE_PROTOCOL.md`）。
 - 引入 `W2-MVP` 探索期沙盒邪修分级（保留早期跑通 MVP、探测信号的 6 条高敏技巧并强制标注转正进入发表稿的前置条件；CLI 支持 `--strict` 一键切为严格发表模式），并同步在 `Emergence-assets/skills/README.md` 扩充经实测核验的进阶非 PPT 开源 Skills 选配表。

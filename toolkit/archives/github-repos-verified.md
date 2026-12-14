@@ -1,4 +1,4 @@
-# 全网开源科研工具与 GitHub 仓库实测核验总表（冷归档 · 2026-11-26）
+# 全网开源科研工具与 GitHub 仓库实测核验总表（冷归档 · 2026-12-14 复核）
 
 > **说明**：本表汇总经 **GitHub API 实时核验**的 **60+ 个高价值学术科研、经管实证、上下文治理与去 AI 味开源项目**（已修正重定向改名与原帖拼写错误，剔除误标与 PPT 类技能）。**平时写作不需要把本页塞给 AI**，仅在按需选装新 Skill、找 Stata/R 外部包或核对仓库链接时查阅。
 > **安装防坑原则**：严禁把几百上千个 Skill 的大仓整包倒进技能目录（会拖爆上下文并造成同指向冲突）；每次只抽装 1–3 个与当前任务直接相关的核心技能。
@@ -59,7 +59,7 @@
 | **W2** | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | 6,914 | Karpathy 推荐的 ASD-STE100 航空维修手册级清晰直白表达规范 |
 | **W2** | [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua) | 2,786 | 中文“说人话”去官话端水改写（学术正文慎防过度口语化，仅借其砍空话） |
 | **W2** | [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill) | 948 | 60 篇顶会最佳论文提炼的摘要/引言/方法/实验写作技巧，未提供数字强制标 `[TODO]` |
-| **W2** | [SNL-UCSB/paper-writing-skill](https://github.com/SNL-UCSB/paper-writing-skill) | 257 | 系统顶会论文写作与编辑规范（社科使用须保留证据边界） |
+| **W2** | `SNL-UCSB/paper-writing-skill`（⚠️ 2026-12-14 复核已 404 下线） | — | 原系统顶会论文写作规范仓库已不可访问，改用上方 `bestpaper-writing` / `nature-writing` |
 
 ---
 
@@ -84,3 +84,4 @@
   1. **误标排雷**：[epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai)（★6,778）在部分中文攻略中被误列为通用中文去 AI 味技能，实测其为 **韩语（한글）专用**，中文写作请勿误装。
   2. **作者张冠李戴纠偏**：部分网帖称“CSDID 作者 Sant'Anna 发布了 23,000+ 实证技能库”，实测该 23,000+ 技能库为 `brycewang-stanford/Auto-Empirical-Research-Skills`，而 Sant'Anna 本人的开源学术工作流仓库是 **`pedrohcgs/claude-code-my-workflow`**（两者皆极优秀，按需搭配）。
   3. **黑盒反面教材（`W0`）**：脱离 Baseline 复现与 Research Contract 的全自动“一键发顶会”黑盒框架（如 Paper2Code、AI-Scientist 系列）极易产出高精滤镜学术垃圾，严禁用于正式研究。
+  4. **2026-12-14 上游活跃度复核**：主力仓库持续活跃（`Imbad0202/academic-research-skills` 升至 v3.24+ / 60k★、`blader/humanizer` 发布 v5.0 / 80k★、`Yuan1z0825/nature-skills` 57k★、`MrGeDiao/shuorenhua` 发布 v3.0、`brycewang-stanford/StatsPAI` 密集更新 +123 commits、`54yyyu/zotero-mcp` 撤回 0.18.1 安全修复）；`SNL-UCSB/paper-writing-skill` 已返回 404。

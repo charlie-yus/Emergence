@@ -9,6 +9,7 @@
 | 编号 | 工具 / Skill / 脚本 | 权重 | 核心作用 | 开源入口 / 做法 |
 |---|---|---:|---|---|
 | **C01** | **`check_numbers.py` 数字自动核对脚本** | **W1 (96)** | 扫描草稿中每个带小数数字回查结果 CSV，**0 缺失才交付**，根绝肉眼漏数 | [Emergence-assets/tools/check_numbers.py](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/check_numbers.py) |
+| **C10** | **配置化论文 CI 套件（`PAP 模板` + `check_numbers_ci.py` + `table_gen.py`）** | **W1 (94)** | 事前冻结预分析计划；JSON 配置驱动核对冻结文件 SHA-256、拦截禁用词（`p=0.000`/因果越界/`TODO`）与 CSV 全量对数；CSV 一键出 `AMJ/JFE/中文国标` 三线表 | [check_numbers_ci.py](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/check_numbers_ci.py) ＋ [table_gen.py](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/table_gen.py) ＋ [PAP 模板](https://github.com/charlie-yus/Emergence-assets/blob/main/tools/templates/TEMPLATE_pre_analysis_plan.md) |
 | **M06** | **审稿意见 P0–P3 四刀切法** | **W1 (94)** | 按“说服力 ÷ 成本”分 P0 硬伤 / P1 高性价比 / P2 附录或 B 版 / P3 止损 | [lessons-and-priorities.md](../../resources/lessons-and-priorities.md) |
 | **X06** | **外部 AI 审 PDF 假报错反杀术** | **W1 (90)** | 先用 先核对导出 PDF 文字抽取无缺失→外部审稿意见全部回 Markdown/LaTeX/Word 源稿核真伪，秒杀 80% 抽字假错 | 先核 PDF 抽字无缺失→意见回源稿正则核真伪 |
 | **S-07a** | `integrity-auditor` ＋ `anti-autoresearch` 3 件套 | **W1 (93)** | 推荐开源 Skill：`ai4s-skills` 证据完整性审计（真引用/实测标 `measured`/代码 provenance）＋ `anti-autoresearch` / `citation-forensics` / `consistency-audit` 全稿一致性与引文取证 | [ai4s-skills](https://github.com/ai4s-research/ai4s-skills) ＋ [Anti-Autoresearch](https://github.com/wanshuiyin/Anti-Autoresearch) |
@@ -23,7 +24,8 @@
 1. **必开“新窗口 + 关闭记忆 + 直接传 PDF”**（`#084` 评论 1 & 12）：不关记忆，AI 带入你的心血上下文会系统打高分掩盖硬伤；且**严禁让两个模型互看输出“互相 review”**（LinuxDo `#011`）。
 2. **绝不看 AI 单篇拒稿/接收打分，改用“10 篇顶刊对标盲排前 40% 法”**（`#083` 3518 赞）：连已发 CNS/CVPR Best 扔给 AI 都会被批 reject（`#087/#088`）；找目标期刊 **10 篇强相关论文＋自己稿子**抽核心导入/设计/结论，开新窗口盲排综合贡献，进 **前 40%** 才算过线！
 3. **只读复核与三轮即停（`M08` + `#087`）**：只读窗口严禁改稿，只查硬伤；严格走 **①结构审查 → ②技术审查 → ③终审定稿** 三轮即止，意见人工分三档（必须改 / 建议改 / 忽略），防止无限返工。
-4. **多模型预审分工（`#082`）**：创新点与讨论用 **DeepSeek**，方法细节用 **Gemini**（注意其偏温和不看打分），逻辑挑硬伤用 **ChatGPT/Claude Opus**；**文献综述与引言三者命中率偏低，须靠人工与导师把关**。
+4. **交稿前自动化 CI 四连检（`C01 / C09 / C10`）**：终稿定稿或大改后顺序执行：① `check_numbers.py` / `check_numbers_ci.py`（核对 CSV 数字 0 缺失、冻结旧稿 SHA-256 未被误改、无 `p=0.000`/`TODO`）；② `prose_lint.py`（查段长 CV、套话、过强因果与防御开头）；③ 表格行逐行 diff（确保纯文字润色零改表）；④ 参考文献逐条确认本机 PDF 已核验。
+5. **多模型预审分工（`#082`）**：创新点与讨论用 **DeepSeek**，方法细节用 **Gemini**（注意其偏温和不看打分），逻辑挑硬伤用 **ChatGPT/Claude Opus**；**文献综述与引言三者命中率偏低，须靠人工与导师把关**。
 
 ### 2. 反制“审稿人无脑用 AI 审稿”两招（XHS `#084/#081/#228`）
 1. **“详细附录埋伏法”（`#084`）**：把全部稳健性、参数、代码细节与次要检验扎实放进 **Online Appendix**（不污染主文流畅度）；AI 审稿人往往不读附录瞎提“缺少 X 检验”，Rebuttal 逐条精准回指“详见附录第 X 页表 Y”，让编辑/AC 一眼识破对方敷衍。
