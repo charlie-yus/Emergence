@@ -4,7 +4,7 @@
 
 Fork this repository and hand it to your AI assistant. The AI reads `AGENTS.md`, asks you a few questions, helps you pick one of four routes (secondary-data empirical, survey empirical, survey diagnosis and strategy, case study), and then walks you through 18 steps one at a time. Progress is kept in `PROGRESS.md` and shown on a GitHub Pages progress page. When the workflow is updated upstream, your AI tells you and you sync with one click (**Sync fork**).
 
-The goal is to pass every milestone on time and get through the defense, not to aim for publication.
+The goal is to pass every milestone on time and get through the defense, not to aim for publication. For graduate theses or top-journal empirical research (causal inference, LLM measurement, automated paper CI, R templates), use the companion repository [Emergence-Pro](https://github.com/charlie-yus/Emergence-Pro).
 
 - Example progress page: https://charlie-yus.github.io/Emergence/?file=workflow/progress-example-B1.md
 - The workflow itself is written in Chinese.
@@ -16,6 +16,8 @@ The goal is to pass every milestone on time and get through the defense, not to 
 这个仓库是一份**写毕业论文的工作流**：从选题、找文献、做数据或问卷、写作、排版，到定稿和答辩，每一步都写清了谁来做、做到什么程度算过关。AI 读完流程，和你商量走哪条路线，然后一步步带你做，同时把进度记在 `PROGRESS.md` 里。
 
 目标是**按时过学校的每个节点，顺利通过答辩**，不求最好。
+
+> **做硕博研究或中英文期刊实证投稿？**请直接前往独立进阶仓库 [Emergence-Pro](https://github.com/charlie-yus/Emergence-Pro)（含因果推断、LLM 文本测度、双语文风与论文 CI、R 计量模板），本仓库保持纯粹本科入门定位，不堆砌高阶术语。
 
 ---
 
@@ -114,9 +116,8 @@ Charlie 会根据大家遇到的问题更新流程，每次更新都写在 `CHAN
 | `resources/school-resources.md` | 知网、CSMAR 等学校数据库怎么进 |
 | `resources/data-sources.md` | 哪些数据能直接下载、哪些要自己做、哪些可以买，以及怎么让 AI 处理 |
 | `resources/using-ai.md` | 用哪种 AI、怎么喂文献、提示词、写作 Skills 精华 |
-| `resources/lessons-and-priorities.md` | **科研实战手册（学位 & 期刊通用）**：目标定档、和 AI 协作最常踩的 8 个大坑、底层解法与 P0–P3 优先级（推荐先读） |
+| `resources/lessons-and-priorities.md` | **AI 协作实战手册**：目标定档、和 AI 协作最常踩的 9 个大坑、底层解法与 P0–P3 优先级（推荐先读） |
 | `resources/quality-checklist.md` | **软性 Control 自检清单**：老师与审稿人反复挑刺的 30 个检查点（红灯硬伤 / 黄灯软提醒，关键节点前防漏检） |
-| `toolkit/README.md` | **科研工具库（全流程防冗余版）**：按 8 阶段拆分的折叠工具卡（`stages/`）、顶刊方法与因果速查（`knowledge/`）、60+ 实测核验开源仓库（`archives/`）、探索期 MVP 技巧与自动路由/体检 CLI（`scripts/toolkit_cli.py`） |
 | `resources/advisor-notes.md` | 参考做法：XX老师历次会议与改稿要点（时间要求以你自己的老师为准） |
 | `resources/school-format.md`、`resources/school-format-original.doc` | 排版要求 |
 | `resources/faq.md` | 卡住了先看这里 |
